@@ -11,7 +11,7 @@ defmodule TezcatlRelay.MixProject do
   def project do
     [
       app: :tezcatl_relay,
-      version: "0.1.0",
+      version: "0.2.2",
       elixir: "~> 1.18",
       elixirc_paths: ["lib/relay", "app"],
       # lib/ also holds the browser side's JavaScript; Mix compiles only *.ex
