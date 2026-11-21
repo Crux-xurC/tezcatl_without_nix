@@ -6,6 +6,8 @@ Tezcatl is a local, web-based development environment that uses Emacs as a backe
 window, and input goes to the backends (Emacs through emacs-vent, a terminal, the disk, language servers, Xipe Totec) uninterpreted.
 What it is and how to use it: [README.tezcatl.md](README.tezcatl.md) (tezcatl's own README) and [docs/](docs/how-to-use.md).
 
+What it looks like: [Xipe Totec's README](https://github.com/Crux-xurC/xipe_totec#readme) has a screenshot and a 3.5-minute video of an AI agent trying a library's functions over MCP, with tezcatl as the window.
+
 This repository is generated from tezcatl (Nix management) by [`sync/sync.sh`](sync/README.md): the same pages and the same relay,
 with the relay made a Mix project (`mix.exs`) and the Nix parts replaced. Changes are made in tezcatl (Nix management) and synced here;
 the tezcatl commit this tree comes from is in [`sync/UPSTREAM`](sync/UPSTREAM).
