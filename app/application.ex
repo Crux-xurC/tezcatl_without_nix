@@ -95,7 +95,8 @@ defmodule TezcatlRelay.Application do
            {"/xipe", XipeSocket, []},
            {"/sql", SqlSocket, []},
            {"/sql/windows", SqlWindowsHandler, []},
-           {"/ticket", TicketHandler, []}
+           {"/ticket", TicketHandler, []},
+           {"/citlalpol/records", CitlalpolHandler, []}
          ] ++
            # other JSON-RPC servers relayed as /xipe is: one route a name of this
            # machine's backends.json (D-xipe-relay)

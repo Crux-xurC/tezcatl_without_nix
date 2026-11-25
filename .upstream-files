@@ -1,10 +1,16 @@
 .gitignore
 LICENSE
 README.tezcatl.md
+assets/citlalpol/communication_satellite_small.svg
+assets/citlalpol/earth_small.svg
+assets/citlalpol/skyscape.webp
+assets/citlalpol/venus_small.svg
+assets/citlalpol/zoozve.svg
 assets/tezcatlipoca.png
 blocks/README.md
 blocks/code_editor.json
 bus/messages.json
+citlalpol.json
 code.json
 command/README.md
 command/binding_map.json
@@ -31,6 +37,7 @@ docs/files/config.json.md
 docs/files/flake.nix.md
 docs/files/index.md
 docs/files/launcher.html.md
+docs/files/lib-citlalpol-citlalpol-bus-page.js.md
 docs/files/lib-code-code-editor-lsp-actions.js.md
 docs/files/lib-code-code-editor.js.md
 docs/files/lib-code-code-languages.js.md
@@ -104,6 +111,7 @@ docs/files/lib-vent-resolver.js.md
 docs/files/lib-vent-vent-init.js.md
 docs/files/lib-xipe-matrix-grid.js.md
 docs/files/lib-xipe-xipe-classes.js.md
+docs/files/lib-xipe-xipe-line.js.md
 docs/files/lib-xipe-xipe-session.js.md
 docs/files/list_kinds.md
 docs/files/lsp.json.md
@@ -138,6 +146,7 @@ input_target/emacs-vent.json
 input_target/frame.json
 input_target/index.json
 input_target/tezcatl.json
+input_target/xipe.json
 input_target/xterm.json
 languages/LICENSE-elixir
 languages/build.mjs
@@ -146,6 +155,12 @@ languages/mariadb.js
 languages/src/elixir.js
 languages/src/mariadb.js
 launcher.html
+lib/citlalpol/citlalpol-bus-page.js
+lib/citlalpol/citlalpol-bus.js
+lib/citlalpol/citlalpol-image-page.js
+lib/citlalpol/citlalpol-image.js
+lib/citlalpol/citlalpol-log-page.js
+lib/citlalpol/citlalpol-log.js
 lib/code/code-diff-page.js
 lib/code/code-diff.js
 lib/code/code-editor.js
@@ -218,10 +233,12 @@ lib/recv/output-log-page.js
 lib/recv/output-log.js
 lib/recv/term-text.js
 lib/recv/tezcatl.js
+lib/recv/xipe.js
 lib/recv/xterm.js
 lib/relay/allowed_hosts.ex
 lib/relay/allowed_origins.ex
 lib/relay/browser_socket.ex
+lib/relay/citlalpol_records.ex
 lib/relay/env_handler.ex
 lib/relay/fs_atomic.ex
 lib/relay/fs_grep.ex
@@ -298,6 +315,7 @@ lib/target/code_editor.js
 lib/target/emacs-vent.js
 lib/target/frame.js
 lib/target/tezcatl.js
+lib/target/xipe.js
 lib/target/xterm.js
 lib/task/run-match-page.js
 lib/task/run-match.js
@@ -349,6 +367,7 @@ lib/xipe/matrix-render.js
 lib/xipe/matrix-target.js
 lib/xipe/xipe-classes.js
 lib/xipe/xipe-client.js
+lib/xipe/xipe-line.js
 lib/xipe/xipe-place.js
 lib/xipe/xipe-rows.js
 lib/xipe/xipe-session.js
@@ -377,6 +396,7 @@ output_target/emacs-vent.json
 output_target/frame.json
 output_target/index.json
 output_target/tezcatl.json
+output_target/xipe.json
 output_target/xterm.json
 panels/README.md
 panels/extra/How_to_use.html
@@ -396,6 +416,9 @@ panels/invisible/daemon.html
 panels/invisible/killring.html
 panels/invisible/output_log.html
 panels/invisible/work.html
+panels/resident/citlalpol_bus.html
+panels/resident/citlalpol_image.html
+panels/resident/citlalpol_log.html
 panels/resident/code.html
 panels/resident/code_cmd_in.html
 panels/resident/code_diff.html
@@ -449,6 +472,7 @@ tasks/task_table.json
 test/E2E.md
 test/bus-ledger.test.js
 test/check-commands.test.js
+test/citlalpol.test.js
 test/code-diff.test.js
 test/code-files.test.js
 test/code-languages.test.js
@@ -466,6 +490,7 @@ test/dock-layout.test.js
 test/e2e/README.md
 test/e2e/agenda.mjs
 test/e2e/cdp.mjs
+test/e2e/citlalpol.mjs
 test/e2e/clone.mjs
 test/e2e/code_closed.mjs
 test/e2e/code_cmdline.mjs
@@ -534,6 +559,7 @@ test/e2e/work_list.mjs
 test/e2e/work_place.mjs
 test/e2e/xipe_approve.mjs
 test/e2e/xipe_cards.mjs
+test/e2e/xipe_elsewhere.mjs
 test/e2e/xipe_input.mjs
 test/e2e/xipe_place.mjs
 test/e2e/xipe_restart.mjs
@@ -574,6 +600,7 @@ test/radar.test.js
 test/recv-refs.test.js
 test/relay/allowed_hosts_test.exs
 test/relay/allowed_origins_test.exs
+test/relay/citlalpol_records_test.exs
 test/relay/fs_handler_test.exs
 test/relay/fs_validate_test.exs
 test/relay/id_pool_test.exs
@@ -619,6 +646,7 @@ test/work-commands.test.js
 test/work-log.test.js
 test/xipe-classes.test.js
 test/xipe-client.test.js
+test/xipe-line.test.js
 test/xipe-place.test.js
 test/xipe-rows.test.js
 test/xipe-session.test.js

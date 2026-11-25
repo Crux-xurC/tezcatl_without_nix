@@ -157,11 +157,12 @@ EOF
   # The pages: the relay's VM serves $E2E_DIR/pages (TEZCATL_PAGES_*). This
   # machine's local.env is not read here (bin/t reads it), so the test relay
   # never points at real files
-  # (TEZCATL_MIRROR_DIR, TEZCATL_WORK_DIR and TEZCATL_IDS_DIR too: the copies, the work place and the id lists of the tests stay in $E2E_DIR).
+  # (TEZCATL_MIRROR_DIR, TEZCATL_WORK_DIR and TEZCATL_IDS_DIR too: the copies, the work place and the id lists of the tests stay in $E2E_DIR;
+  # CITLALPOL_STATE / CITLALPOL_RUNTIME: Citlalpol's records the scenarios write there, never this machine's own).
   # The database (D-db-backend): the relay's default MariaDB account, or E2E_DB_USER (e.g. an account made for the
   # tests only), but always its database tezcatl_e2e, never tezcatl.
   start relay bash -c "cd '$E2E_DIR/relay' && exec env PATH='$tz/lsp/bin':\"\$PATH\" TEZCATL_PAGES_PORT=$PAGES_PORT TEZCATL_PAGES_DIR='$E2E_DIR/pages' TEZCATL_RELAY_PORT=$RELAY_PORT TEZCATL_VENT_PORT=$VENT_PORT \
-    TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off XIPE_TOTEC_HOME='$E2E_DIR/xt' \
+    TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' CITLALPOL_STATE='$E2E_DIR/citlalpol' CITLALPOL_RUNTIME='$E2E_DIR/citlalpol-run' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off XIPE_TOTEC_HOME='$E2E_DIR/xt' \
     TEZCATL_AUTH=off POCA_SECRET='${E2E_SECRET:-}' \
     elixir --no-halt -e '{:ok, _} = Application.ensure_all_started(:tezcatl_relay)'"
   start_fake
