@@ -51,6 +51,7 @@ docs/files/lib-core-config.js.md
 docs/files/lib-core-kbd.js.md
 docs/files/lib-core-keymap.js.md
 docs/files/lib-core-lead.js.md
+docs/files/lib-core-old-place.js.md
 docs/files/lib-core-open-page.js.md
 docs/files/lib-core-panel-bus.js.md
 docs/files/lib-core-panel-frame.js.md
@@ -110,6 +111,7 @@ docs/files/lib-vent-protocol.js.md
 docs/files/lib-vent-resolver.js.md
 docs/files/lib-vent-vent-init.js.md
 docs/files/lib-xipe-matrix-grid.js.md
+docs/files/lib-xipe-matrix-kinds.js.md
 docs/files/lib-xipe-xipe-classes.js.md
 docs/files/lib-xipe-xipe-line.js.md
 docs/files/lib-xipe-xipe-session.js.md
@@ -194,6 +196,7 @@ lib/core/fonts.css
 lib/core/kbd.js
 lib/core/keymap.js
 lib/core/lead.js
+lib/core/old-place.js
 lib/core/open-page.js
 lib/core/panel-bus.js
 lib/core/panel-frame.js
@@ -362,6 +365,7 @@ lib/xipe/matrix-bar-page.js
 lib/xipe/matrix-commands.js
 lib/xipe/matrix-data.js
 lib/xipe/matrix-grid.js
+lib/xipe/matrix-kinds.js
 lib/xipe/matrix-page.js
 lib/xipe/matrix-render.js
 lib/xipe/matrix-target.js
@@ -392,6 +396,9 @@ list_kinds/work_watch.json
 list_kinds/xipe_cards.json
 lsp.json
 main.html
+matrix_kinds/README.md
+matrix_kinds/cards.json
+matrix_kinds/index.json
 output_target/emacs-vent.json
 output_target/frame.json
 output_target/index.json
@@ -541,6 +548,7 @@ test/e2e/magit_stash.mjs
 test/e2e/markdown.mjs
 test/e2e/matrix_commands.mjs
 test/e2e/matrix_csv.mjs
+test/e2e/matrix_kinds.mjs
 test/e2e/matrix_set.mjs
 test/e2e/poca_gate.mjs
 test/e2e/problems.mjs
@@ -587,6 +595,7 @@ test/markdown.test.js
 test/marks.test.js
 test/matrix-commands.test.js
 test/matrix-grid.test.js
+test/matrix-kinds.test.js
 test/matrix-target.test.js
 test/middleware.test.js
 test/minimum.test.js
