@@ -171,7 +171,7 @@ the file records that hold the details and the decisions. Xipe Totec's scope is 
 | Starting, stopping, keeping alive, port states from inside Tezcatl | Not provided | An outside tool (`nix/t`) <!-- env:nix --> | [D-start-outside](files/nix-t.md#d-start-outside) |
 | Using it from another machine | Not reachable | SSH port forwarding to the same ports | [D-loopback](files/lib-relay-allowed_origins.exs.md#d-loopback) |
 | Starting without Poca (`t`, `relay`) | Nothing starts; it says to start from Poca or add `--no-auth` | Install Poca on its own; or `t --no-auth` and a Chromium browser (the development release's way without Poca): no authentication — any local page can use the relay, as under D-loopback alone | [D-poca-secret](files/lib-relay-secret_gate.exs.md#d-poca-secret) |
-| Running without Nix | Not provided by the development release (the relay, the page server and the language servers come from the flake) <!-- env:nix --> | tezcatlipoca, the bundle without Nix (planned — [issues.md](issues.md#3-publishing)) | [D-start-outside](files/nix-t.md#d-start-outside) |
+| Running without Nix | Not provided by the development release (the relay, the page server and the language servers come from the flake) <!-- env:nix --> | [tezcatlipoca](https://github.com/Crux-xurC/tezcatlipoca), the bundle without Nix for Linux x86_64 (released 2026-11-21 as a development release, 0.2.0), or [tezcatl_without_nix](https://github.com/Crux-xurC/tezcatl_without_nix), this repository as a Mix project; a stable bundle for a wider audience is still ahead ([issues.md](issues.md#3-publishing)) | [D-start-outside](files/nix-t.md#d-start-outside) |
 | Opening a tezcatl started from Poca in another browser (Brave, Chromium) | The pages load, but every request to the relay is refused (401 / 403): nothing works; no message yet (planned) | Open it from Poca | [D-poca-secret](files/lib-relay-secret_gate.exs.md#d-poca-secret) |
 | Opening a page in a new tab or window (the launcher, `open <page> [tab\|window]`, a command's fallback) | In Poca, any size the window asks for is ignored (1200×800). In a browser that blocks pop-ups, the frame's receiving side says it was refused | Allow pop-ups for the origin | [D-open-page](files/lib-core-open-page.js.md#d-open-page) |
 | Programs of the same user | Not guarded against: a WebSocket without `Origin` passes, and the relay's environment holds the secret | — | [D-poca-secret](files/lib-relay-secret_gate.exs.md#d-poca-secret) |
@@ -205,8 +205,9 @@ the file records that hold the details and the decisions. Xipe Totec's scope is 
 
 ## Planned
 
-What is planned and still open is in [issues.md](issues.md) — "next", Xipe Totec, and the larger or later items. Among them, publishing in
-two layers: this repository as a development release (with Nix), and tezcatlipoca, a tested bundle with Poca and without Nix.
+What is planned and still open is in [issues.md](issues.md) — "next", Xipe Totec, and the larger or later items. Publishing is in two
+layers: this repository as a development release (with Nix), and tezcatlipoca, a tested bundle with Poca and without Nix. Both are out as
+development releases (tezcatlipoca 0.2.0, 2026-11-21); a stable bundle for a wider audience is still ahead.
 
 ## Estimates not verified (report them as bugs if they hold)
 
