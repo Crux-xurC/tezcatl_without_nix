@@ -819,6 +819,11 @@ xipe do node/resolve module=Calc name=square arity=1 \
 
 Xipe Totec decides the target (`xipe choice project`). Tezcatl is the window and sends the lines without reading them.
 
+**The quickest start is the shipped skin `xipe_totec`** (`skin read xipe_totec`, or `skin_list` → `xipe_totec` → Enter): a frame with the
+table (`matrix_set`), the dialogue window and its dictionary together. The dialogue window's panels are a synthesis you can also place
+yourself: `skin add xipe_set` adds `xipe_bus` (holds the one `/xipe` connection), `xipe_input`, `xipe_output` and `dict_xipe` as one
+([D-xipe-bus](files/lib-xipe-xipe-bus-page.js.md#d-xipe-bus)); the input and output alone do nothing without a `xipe_bus` beside them.
+
 ### Dialogue window (`xipe`)
 
 - `Ctrl-Enter` in the input. One line is one send, written as after `xipe` in a terminal (`xipe` and `do` may be left out)
@@ -826,6 +831,9 @@ Xipe Totec decides the target (`xipe choice project`). Tezcatl is the window and
 - Usable: `help`, `show`, `scan`, `eval`, methods (`row/add …`, `eval/cancel`, `roster`), `search`, `dialogue depends <id>`,
   `dialogue do <method>`, `dialogue rewrite`, `dialogue update`
 - Not usable (type them in a terminal): `choice project`, `table generate`, `config`, `refresh` (settings change with `dialogue update`)
+  - **Switching the project** is more than the terminal command: a session serves the project `xipe start` was launched on, so run
+    `xipe choice project <path>` in a terminal and then start Xipe Totec again (the window reattaches, §9 above). The last line, below in
+    this list, is about other settings, which the server does take at its next request — the project is not one of them
 - **Several lines sent together run at the same time.** To use the result of a line, wait for its answer or join them with `--`
 - Starting a dialogue (`search`, `dialogue depends`, `dialogue do`, `dialogue rewrite`, `dialogue update`) makes the next line its
   answer. **This is shared by all windows**: do not type from another window in the middle. Empty lines are not sent, so a list is

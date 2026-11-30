@@ -136,6 +136,7 @@ removed, and the files involved.
 | [D-db-backend](files/lib-relay-sql.exs.md#d-db-backend) | a database is a third backend: Tezcatl's own MariaDB (`nix/db`, :3307), reached by the relay's `/sql` (a session per database window); SQL is never read by Tezcatl | `lib/relay/sql.exs` |
 | [D-db-session](files/lib-relay-sql.exs.md#d-db-session) | a person logs in to a numbered database window (its own session, the password asked in the window); window 1 is the intents' (an intent's `sql`, its values to the `?`s; books made its temporary tables by `sql.load`), where no statement is typed (built) | `lib/relay/sql.exs` |
 | [D-synthesis](files/lib-skin-synthesis.js.md#d-synthesis) | a synthesis is a panel written in JSON: its name, looked up, places several panels, one of them its main (the way in, what speaks for it, where its behaviour lives); to the skin one panel | `lib/skin/synthesis.js` |
+| [D-xipe-bus](files/lib-xipe-xipe-bus-page.js.md#d-xipe-bus) | the dialogue window's one `/xipe` connection and its dictionary wiring move from the skin page into a hidden panel (`xipe_bus`), so the input, output and dictionary are a synthesis (`xipe_set`) a frame can `skin add`; not a de-dup bus like citlalpol's (`/xipe` is already a broadcast) | `lib/xipe/xipe-bus-page.js` |
 
 ## 4. Withdrawn proposals
 

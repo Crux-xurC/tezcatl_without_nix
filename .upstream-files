@@ -112,6 +112,7 @@ docs/files/lib-vent-resolver.js.md
 docs/files/lib-vent-vent-init.js.md
 docs/files/lib-xipe-matrix-grid.js.md
 docs/files/lib-xipe-matrix-kinds.js.md
+docs/files/lib-xipe-xipe-bus-page.js.md
 docs/files/lib-xipe-xipe-classes.js.md
 docs/files/lib-xipe-xipe-line.js.md
 docs/files/lib-xipe-xipe-session.js.md
@@ -143,6 +144,7 @@ docs/protocol.md
 docs/review.md
 docs/scope.md
 docs/structure.md
+favicon.ico
 input_target/code_editor.json
 input_target/emacs-vent.json
 input_target/frame.json
@@ -369,6 +371,7 @@ lib/xipe/matrix-kinds.js
 lib/xipe/matrix-page.js
 lib/xipe/matrix-render.js
 lib/xipe/matrix-target.js
+lib/xipe/xipe-bus-page.js
 lib/xipe/xipe-classes.js
 lib/xipe/xipe-client.js
 lib/xipe/xipe-line.js
@@ -451,6 +454,7 @@ panels/resident/run_match.html
 panels/resident/run_table.html
 panels/resident/task_table.html
 panels/resident/tree.html
+panels/resident/xipe_bus.html
 panels/resident/xterm.html
 panels/skins/basic.html
 panels/skins/frame.html
@@ -467,11 +471,13 @@ skins/demo.json
 skins/index.json
 skins/main.json
 skins/vibe_coding.json
+skins/xipe_totec.json
 suggestion/index.json
 suggestion/line.json
 syntheses/README.md
 syntheses/database.json
 syntheses/matrix_set.json
+syntheses/xipe_set.json
 tasks/run/blank.json
 tasks/run/magit_stage.json
 tasks/run_keys.json
@@ -533,6 +539,8 @@ test/e2e/frame_rename_guard.mjs
 test/e2e/frame_skin.mjs
 test/e2e/frame_suggest.mjs
 test/e2e/frame_synthesis.mjs
+test/e2e/frame_xipe_set.mjs
+test/e2e/frame_xterm_focus.mjs
 test/e2e/highlight.mjs
 test/e2e/input_code_editor.mjs
 test/e2e/input_leadkey.mjs
